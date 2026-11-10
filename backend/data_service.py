@@ -63,3 +63,57 @@ def get_features(district: str, day: dt.date) -> dict:
     values = {key: round(float(row[key]), 2) for key in config.FEATURE_KEYS}   # round away float noise
     values["consecutive_dry_days"] = int(row["consecutive_dry_days"])
     return {"district": district, "date": day, "source": "csv", "features": values, "warnings": []}
+
+
+MAX_DAILY_POINTS = 731   # longer ranges are averaged by week so charts stay light
+
+
+def _district_rows(district: str) -> pd.DataFrame:
+    known = [x["name"] for x in config.DISTRICTS]
+    if district not in known:
+        raise DataNotFound(f"Unknown district '{district}'. Choose one of: {', '.join(known)}.")
+    return _df[_df["district"] == district]
+
+
+def get_weather(district: str, start: dt.date, end: dt.date, resolution: str = "daily") -> dict:
+    """Weather series for the Trends chart. Daily points, or weekly averages for long ranges."""
+    rows = _district_rows(district)
+    first, last = rows["date"].min().date(), rows["date"].max().date()
+    if start < first or end > last:
+        raise DataNotFound(f"No data outside {first:%d/%m/%Y} to {last:%d/%m/%Y}.")
+    part = rows[(rows["date"] >= pd.Timestamp(start)) & (rows["date"] <= pd.Timestamp(end))]
+    if part.empty:
+        raise DataNotFound("No data for this date range.")
+
+    if resolution == "daily" and len(part) > MAX_DAILY_POINTS:
+        resolution = "weekly"
+    columns = ["rainfall_mm", "humidity_pct", "temp_avg_c", "rain_7day_sum", "consecutive_dry_days"]
+
+    if resolution == "daily":
+        table = part[["date"] + columns].copy()
+        table["risk"] = part["disease_risk_label"].astype(str).values
+    else:
+        # one point per 7 days: average of the week; most common risk label; longest dry streak
+        part = part.set_index("date")
+        grouped = part.resample("7D")
+        table = grouped[columns].mean()
+        table["rain_7day_sum"] = grouped["rain_7day_sum"].last()
+        table["consecutive_dry_days"] = grouped["consecutive_dry_days"].max()
+        table["risk"] = grouped["disease_risk_label"].agg(lambda s: s.astype(str).value_counts().idxmax())
+        table = table.dropna(subset=["rainfall_mm"]).reset_index()
+
+    numeric = table.select_dtypes("number").columns
+    table[numeric] = table[numeric].round(2)
+    table["date"] = table["date"].dt.date
+    return {"district": district, "resolution": resolution, "points": table.to_dict("records")}
+
+
+def get_calendar(district: str, year: int) -> dict:
+    """The disease-risk label of every day of one year (for the calendar heatmap)."""
+    rows = _district_rows(district)
+    part = rows[rows["date"].dt.year == year]
+    if part.empty:
+        first, last = rows["date"].min().year, rows["date"].max().year
+        raise DataNotFound(f"No data for {year}. Available years: {first} to {last}.")
+    days = [{"date": d.date(), "risk": str(r)} for d, r in zip(part["date"], part["disease_risk_label"])]
+    return {"district": district, "year": year, "days": days}
