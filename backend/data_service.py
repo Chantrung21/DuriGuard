@@ -60,6 +60,6 @@ def get_features(district: str, day: dt.date) -> dict:
     if rows.empty:
         raise DataNotFound(f"No data for {district} on {day:%d/%m/%Y}.")
     row = rows.iloc[0]
-    values = {key: float(row[key]) for key in config.FEATURE_KEYS}
+    values = {key: round(float(row[key]), 2) for key in config.FEATURE_KEYS}   # round away float noise
     values["consecutive_dry_days"] = int(row["consecutive_dry_days"])
     return {"district": district, "date": day, "source": "csv", "features": values, "warnings": []}

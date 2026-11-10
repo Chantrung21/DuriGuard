@@ -114,3 +114,14 @@ class PredictResponse(BaseModel):
     factors: list[FactorItem]
     dry: DryInfo
     warnings: list[str] = []
+
+
+class HistoryItem(BaseModel):
+    id: int
+    time: str               # ISO timestamp, e.g. 2025-12-25T10:42:00
+    mode: str
+    district: Optional[str] = None
+    date: Optional[dt.date] = None
+    risk: str
+    dry_estimate: float
+    features: Features      # lets the frontend reload the values into the form
