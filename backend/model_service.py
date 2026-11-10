@@ -118,3 +118,33 @@ def predict_all(features: dict, seen: dict | None = None) -> dict:
                 "model_estimate_day7": round(estimate, 1), "reliability": "low"},
         "warnings": soft_warnings(features, seen),
     }
+
+
+def get_model1() -> dict:
+    return _m1
+
+
+def get_model2() -> dict:
+    return _m2
+
+
+def scenario_grid(rainfall_mm: float, wind_speed_ms: float) -> dict:
+    """Predicted risk for many (7-day rain, 7-day humidity) pairs, with today's rain and wind kept fixed."""
+    r0, r1, r_step = config.SCENARIO_RAIN
+    h0, h1, h_step = config.SCENARIO_HUMIDITY
+    xs = list(range(r0, r1 + 1, r_step))
+    ys = list(range(h0, h1 + 1, h_step))
+    pairs = [(x, y) for y in ys for x in xs]
+
+    table = pd.DataFrame({
+        "rain_7day_sum": [x for x, _ in pairs], "humidity_7day_avg": [y for _, y in pairs],
+        "wind_speed_ms": wind_speed_ms, "rainfall_mm": rainfall_mm,
+    })[_m1["features"]]
+    labels = _m1["model"].predict(table)                      # all cells in one batch
+
+    cells = [{"rain_7day_sum": float(x), "humidity_7day_avg": float(y), "risk": str(label),
+              "possible": x >= rainfall_mm}                    # 7-day rain can never be below today's rain
+             for (x, y), label in zip(pairs, labels)]
+    note = "No rain today, so the risk is always Low." if rainfall_mm == 0 else None
+    return {"x": [float(v) for v in xs], "y": [float(v) for v in ys], "rainfall_mm": rainfall_mm,
+            "wind_speed_ms": wind_speed_ms, "note": note, "cells": cells}

@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 import config
 import data_service
 import model_service
+import nasa_service
 import routes
 
 
@@ -38,6 +39,11 @@ def health():
 @app.exception_handler(data_service.DataNotFound)
 async def not_found_handler(request: Request, exc: data_service.DataNotFound):
     return JSONResponse(status_code=404, content={"detail": str(exc)})
+
+
+@app.exception_handler(nasa_service.DataUnavailable)
+async def unavailable_handler(request: Request, exc: nasa_service.DataUnavailable):
+    return JSONResponse(status_code=503, content={"detail": str(exc)})
 
 
 @app.exception_handler(RequestValidationError)

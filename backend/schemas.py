@@ -65,7 +65,8 @@ class Threshold(BaseModel):
 class MetaResponse(BaseModel):
     districts: list[DistrictInfo]
     date_min: dt.date
-    date_max: dt.date
+    date_max: dt.date          # last date in the CSV
+    date_max_live: dt.date     # last date a user can pick (later than date_max when NASA live data is on)
     parameters: dict[str, ParameterInfo]
     thresholds: dict[str, Threshold]
 
@@ -152,3 +153,91 @@ class CalendarResponse(BaseModel):
     district: str
     year: int
     days: list[CalendarDay]
+
+
+class ClimatologyDay(BaseModel):
+    date: dt.date
+    rain_median: float
+    rain_p10: float
+    rain_p90: float
+    humidity_median: float
+    humidity_p10: float
+    humidity_p90: float
+    dry_day_share: float     # share of past years with a dry day (rain below 1 mm), 0 to 1
+
+
+class ClimatologyResponse(BaseModel):
+    district: str
+    note: str
+    days: list[ClimatologyDay]
+
+
+class RainPoint(BaseModel):
+    date: dt.date
+    rainfall_mm: Optional[float] = None
+
+
+class OverviewDistrict(BaseModel):
+    name: str
+    state: str
+    risk: Literal["Low", "Medium", "High"]
+    dry_days: int
+    rain_14d_total: float
+    recent_rain: list[RainPoint]
+
+
+class OverviewResponse(BaseModel):
+    date: dt.date
+    source: str              # "csv" or "nasa"
+    districts: list[OverviewDistrict]
+    warnings: list[str] = []
+
+
+class ImportanceItem(BaseModel):
+    name: str
+    value: float
+
+
+class Model1Info(BaseModel):
+    name: str
+    labels: list[str]
+    confusion: list[list[int]]   # rows = actual, columns = predicted, order Low, Medium, High
+    accuracy: float
+    macro_f1: float
+    test_rows: int
+    importance: list[ImportanceItem]
+
+
+class Model2Info(BaseModel):
+    name: str
+    rmse: float
+    mae: float
+    r2: float
+    test_rows: int
+    importance: list[ImportanceItem]
+
+
+class ModelInfoResponse(BaseModel):
+    model1: Model1Info
+    model2: Model2Info
+
+
+class ScenarioRequest(BaseModel):
+    rainfall_mm: float = Field(ge=0, le=500)
+    wind_speed_ms: float = Field(ge=0, le=30)
+
+
+class ScenarioCell(BaseModel):
+    rain_7day_sum: float
+    humidity_7day_avg: float
+    risk: Literal["Low", "Medium", "High"]
+    possible: bool
+
+
+class ScenarioResponse(BaseModel):
+    x: list[float]
+    y: list[float]
+    rainfall_mm: float
+    wind_speed_ms: float
+    note: Optional[str] = None
+    cells: list[ScenarioCell]

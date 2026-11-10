@@ -1,11 +1,12 @@
 """All API endpoints. Each function checks the input, calls a service, and returns JSON."""
 import datetime as dt
 from functools import lru_cache
-from typing import Literal
+from typing import Literal, Optional
 
 from fastapi import APIRouter, HTTPException
 
 import data_service
+import insights_service
 import model_service
 import schemas
 
@@ -44,16 +45,19 @@ def predict(request: schemas.PredictRequest):
 
     if request.mode == "basic":
         info = data_service.get_features(request.district, request.date)
-        features, source = info["features"], "csv"
+        features, source = info["features"], info["source"]   # "csv", or "nasa" for recent dates
         district, day = request.district, request.date
+        data_warnings = info["warnings"]
     else:
         errors = request.features.rule_errors()
         if errors:
             raise HTTPException(status_code=400, detail=" ".join(errors))
         features, source = request.features.model_dump(), "manual"
         district, day = None, None
+        data_warnings = []
 
     result = model_service.predict_all(features, _seen_ranges())
+    result["warnings"] = data_warnings + result["warnings"]
 
     saved_id = None
     if request.save:
@@ -98,3 +102,27 @@ def get_weather(district: str, start: dt.date, end: dt.date, resolution: Literal
 def get_risk_calendar(district: str, year: int):
     """The risk label of every day of one year (calendar heatmap)."""
     return data_service.get_calendar(district, year)
+
+
+@router.get("/climatology", response_model=schemas.ClimatologyResponse)
+def get_climatology(district: str, date: dt.date):
+    """What the 7 days after `date` are typically like (from 2015-2025). Not a forecast."""
+    return data_service.get_climatology(district, date)
+
+
+@router.get("/overview", response_model=schemas.OverviewResponse)
+def get_overview(date: Optional[dt.date] = None):
+    """Risk and dry days of the 6 districts for the Home page (default: the newest available date)."""
+    return insights_service.get_overview(_seen_ranges(), date)
+
+
+@router.get("/model-info", response_model=schemas.ModelInfoResponse)
+def get_model_info():
+    """Test-set results of both models, for the About page."""
+    return insights_service.get_model_info()
+
+
+@router.post("/scenario-grid", response_model=schemas.ScenarioResponse)
+def scenario_grid(request: schemas.ScenarioRequest):
+    """Predicted risk over a grid of 7-day rain and 7-day humidity (Advanced mode heatmap)."""
+    return model_service.scenario_grid(request.rainfall_mm, request.wind_speed_ms)
