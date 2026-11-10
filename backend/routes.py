@@ -1,6 +1,7 @@
 """All API endpoints. Each function checks the input, calls a service, and returns JSON."""
 import datetime as dt
 from functools import lru_cache
+from typing import Literal
 
 from fastapi import APIRouter, HTTPException
 
@@ -83,3 +84,17 @@ def delete_prediction(prediction_id: int):
             _history.remove(item)
             return {"deleted": prediction_id}
     raise HTTPException(status_code=404, detail="Prediction not found.")
+
+
+@router.get("/weather", response_model=schemas.WeatherResponse)
+def get_weather(district: str, start: dt.date, end: dt.date, resolution: Literal["daily", "weekly"] = "daily"):
+    """Weather series for the Trends line chart. Long ranges are returned as weekly averages."""
+    if end < start:
+        raise HTTPException(status_code=400, detail="End date cannot be before the start date.")
+    return data_service.get_weather(district, start, end, resolution)
+
+
+@router.get("/risk-calendar", response_model=schemas.CalendarResponse)
+def get_risk_calendar(district: str, year: int):
+    """The risk label of every day of one year (calendar heatmap)."""
+    return data_service.get_calendar(district, year)

@@ -125,3 +125,30 @@ class HistoryItem(BaseModel):
     risk: str
     dry_estimate: float
     features: Features      # lets the frontend reload the values into the form
+
+
+class WeatherPoint(BaseModel):
+    date: dt.date
+    rainfall_mm: float
+    humidity_pct: float
+    temp_avg_c: float
+    rain_7day_sum: float
+    consecutive_dry_days: float
+    risk: str
+
+
+class WeatherResponse(BaseModel):
+    district: str
+    resolution: str          # "daily" or "weekly" (long ranges are switched to weekly automatically)
+    points: list[WeatherPoint]
+
+
+class CalendarDay(BaseModel):
+    date: dt.date
+    risk: str
+
+
+class CalendarResponse(BaseModel):
+    district: str
+    year: int
+    days: list[CalendarDay]
