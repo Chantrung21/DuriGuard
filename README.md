@@ -149,5 +149,5 @@ Full request and response schemas: http://localhost:8000/docs
 ## Data sources
 
 - **NASA POWER Data Access Viewer** (historical training data, 2015–2025, downloaded as CSV in Assignment 2): https://power.larc.nasa.gov/data-access-viewer/
-- **NASA POWER Daily API** (live data for dates after 25/12/2025, called by `backend/nasa_service.py`): https://power.larc.nasa.gov/api/temporal/daily/point
+- **NASA POWER Daily API** (live data for dates after 25/12/2025, called by `backend/nasa_service.py`): https://power.larc.nasa.gov/
 - **NOAA CPC Niño 3.4 index** (used in the Assignment 2 analysis): https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices
