@@ -56,10 +56,20 @@ cos30049-g8-a3/
 
 ## 3. Run the backend
 
+**Windows (Command Prompt):**
+
+```bat
+cd backend
+py -m pip install -r requirements.txt
+py -m uvicorn main:app --reload
+```
+
+**macOS / Linux:**
+
 ```bash
 cd backend
-py -m pip install -r requirements.txt      # macOS/Linux: python3 -m pip install -r requirements.txt
-py -m uvicorn main:app --reload            # macOS/Linux: python3 -m uvicorn main:app --reload
+python3 -m pip install -r requirements.txt
+python3 -m uvicorn main:app --reload
 ```
 
 - API: http://localhost:8000
@@ -74,10 +84,21 @@ py -m uvicorn main:app --reload            # macOS/Linux: python3 -m uvicorn mai
 
 Open a second terminal (keep the backend running):
 
+**Windows (Command Prompt):**
+
+```bat
+cd frontend
+npm install
+copy .env.example .env
+npm run dev
+```
+
+**macOS / Linux:**
+
 ```bash
 cd frontend
 npm install
-copy .env.example .env      # macOS/Linux: cp .env.example .env
+cp .env.example .env
 npm run dev
 ```
 
@@ -91,11 +112,13 @@ Open **http://localhost:5173**.
 
 ## 5. Run the tests
 
-```bash
+```bat
 cd backend
 py -m pip install pytest httpx
 py -m pytest -v
 ```
+
+On macOS / Linux use `python3` instead of `py`.
 
 Expected result: **30 passed**. The server does not need to be running, and no test calls NASA.
 If pytest fails with `No module named 'platformdirs.pytest_plugin'`, run `py -m pip install --upgrade platformdirs`.
@@ -145,9 +168,8 @@ Full request and response schemas: http://localhost:8000/docs
 - History is kept in memory and is cleared when the backend restarts.
 - Trends shows historical data (2015 to 25/12/2025) only; live NASA data is used in Home and Risk Check.
 
-
 ## Data sources
 
 - **NASA POWER Data Access Viewer** (historical training data, 2015–2025, downloaded as CSV in Assignment 2): https://power.larc.nasa.gov/data-access-viewer/
-- **NASA POWER Daily API** (live data for dates after 25/12/2025, called by `backend/nasa_service.py`): https://power.larc.nasa.gov/
+- **NASA POWER Daily API** (live data for dates after 25/12/2025, called by `backend/nasa_service.py`): https://power.larc.nasa.gov/api/temporal/daily/point
 - **NOAA CPC Niño 3.4 index** (used in the Assignment 2 analysis): https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices
