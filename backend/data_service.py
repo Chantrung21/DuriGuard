@@ -156,7 +156,7 @@ def get_calendar(district: str, year: int) -> dict:
 def get_climatology(district: str, day: dt.date, days: int = 7) -> dict:
     """What the next `days` days are TYPICALLY like: same time of year in 2015-2025 (not a forecast)."""
     rows = _district_rows(district)
-    day_of_year = rows["date"].dt.dayofyear.to_numpy()
+    day_of_year = rows["date"].dt.day_of_year.to_numpy()
     result = []
     for k in range(1, days + 1):
         target = day + dt.timedelta(days=k)
