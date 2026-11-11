@@ -1,0 +1,1 @@
+{"features": ["rainfall_mm", "rain_7day_sum", "humidity_7day_avg", "wind_speed_ms", "temp_7day_avg", "consecutive_dry_days"], "coef": [-0.00207, -0.00145, -0.03033, 0.19848, -0.17234, 0.0802], "intercept": 7.47854}

@@ -1,1 +1,67 @@
-{}
+{
+ "id": null,
+ "mode": "basic",
+ "district": "raub-lipis",
+ "date": "2025-12-25",
+ "source": "csv",
+ "risk": {
+  "label": "Low",
+  "probabilities": {
+   "low": 0.827,
+   "medium": 0.159,
+   "high": 0.014
+  },
+  "explanation": "Rain and humidity are low, so conditions are not favourable for root rot and disease spread right now.",
+  "advice": [
+   "Keep up weekly tree inspections.",
+   "Keep drains clear before the next wet spell."
+  ]
+ },
+ "factors": [
+  {
+   "key": "rain_7day_sum",
+   "label": "7-day rain",
+   "unit": "mm",
+   "value": 22.63,
+   "p25": 25.83,
+   "p75": 70.28,
+   "pct_of_p75": 32,
+   "over": false
+  },
+  {
+   "key": "humidity_7day_avg",
+   "label": "7-day humidity",
+   "unit": "%",
+   "value": 90.41,
+   "p25": 84.06,
+   "p75": 88.51,
+   "pct_of_p75": 102,
+   "over": true
+  },
+  {
+   "key": "wind_speed_ms",
+   "label": "Wind speed",
+   "unit": "m/s",
+   "value": 0.72,
+   "p25": 0.59,
+   "p75": 1.3,
+   "pct_of_p75": 55,
+   "over": false
+  }
+ ],
+ "dry": {
+  "current": 0,
+  "if_no_rain": 7,
+  "estimate": 1,
+  "reliability": "low"
+ },
+ "features": {
+  "rainfall_mm": 12.74,
+  "rain_7day_sum": 22.63,
+  "humidity_7day_avg": 90.41,
+  "wind_speed_ms": 0.72,
+  "temp_7day_avg": 24.45,
+  "consecutive_dry_days": 0
+ },
+ "warnings": []
+}

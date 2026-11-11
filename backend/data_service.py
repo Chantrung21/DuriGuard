@@ -30,6 +30,11 @@ def get_dataframe():
     return _df
 
 
+def set_labels(labels) -> None:
+    """Replace the risk label of every row (keeps the app and the model consistent)."""
+    _df["disease_risk_label"] = list(labels)
+
+
 def date_min() -> dt.date:
     return dt.date.fromisoformat(config.DATE_MIN)
 

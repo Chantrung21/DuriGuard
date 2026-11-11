@@ -1,1 +1,66 @@
-{}
+[
+ {
+  "mode": "basic",
+  "district": "raub-lipis",
+  "date": "2025-12-25",
+  "ago_min": 5
+ },
+ {
+  "mode": "advanced",
+  "district": null,
+  "date": null,
+  "ago_min": 32,
+  "features": {
+   "rainfall_mm": 12.5,
+   "rain_7day_sum": 96.3,
+   "humidity_7day_avg": 90.2,
+   "wind_speed_ms": 1.6,
+   "temp_7day_avg": 25.8,
+   "consecutive_dry_days": 0
+  }
+ },
+ {
+  "mode": "basic",
+  "district": "raub-lipis",
+  "date": "2025-12-25",
+  "ago_min": 38
+ },
+ {
+  "mode": "basic",
+  "district": "bentong",
+  "date": "2025-12-24",
+  "ago_min": 90
+ },
+ {
+  "mode": "basic",
+  "district": "segamat",
+  "date": "2025-12-24",
+  "ago_min": 380
+ },
+ {
+  "mode": "advanced",
+  "district": null,
+  "date": null,
+  "ago_min": 1500,
+  "features": {
+   "rainfall_mm": 22,
+   "rain_7day_sum": 110,
+   "humidity_7day_avg": 91,
+   "wind_speed_ms": 1.9,
+   "temp_7day_avg": 25.2,
+   "consecutive_dry_days": 0
+  }
+ },
+ {
+  "mode": "basic",
+  "district": "jerantut",
+  "date": "2025-12-22",
+  "ago_min": 1700
+ },
+ {
+  "mode": "basic",
+  "district": "muar",
+  "date": "2025-12-20",
+  "ago_min": 5200
+ }
+]

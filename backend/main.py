@@ -15,9 +15,11 @@ import routes
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Runs once when the server starts: load the CSV and both models into memory."""
+    """Runs once when the server starts: load the CSV and both models, then refresh the risk labels."""
     data_service.load_data()
     model_service.load_models()
+    # labels come from the rule + the thresholds inside model1.pkl, so they always match the model
+    data_service.set_labels(model_service.rule_labels(data_service.get_dataframe()))
     yield
 
 

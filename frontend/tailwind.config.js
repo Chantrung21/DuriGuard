@@ -1,0 +1,43 @@
+/** Design tokens copied from the reference interfaces (Material-style palette, Inter). */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#005635', 'primary-container': '#1f6f4a', 'on-primary': '#ffffff',
+        'on-primary-container': '#a1efc0', 'primary-fixed': '#a5f3c5', 'primary-fixed-dim': '#89d7aa',
+        'on-primary-fixed': '#002111', 'on-primary-fixed-variant': '#005232', 'inverse-primary': '#89d7aa',
+        secondary: '#35647c', 'secondary-container': '#b2e0fd', 'on-secondary': '#ffffff',
+        'on-secondary-container': '#36647d', 'secondary-fixed': '#c3e8ff', 'secondary-fixed-dim': '#9ecde9',
+        'on-secondary-fixed': '#001e2c', 'on-secondary-fixed-variant': '#194c64',
+        tertiary: '#813001', 'tertiary-container': '#a14719', 'on-tertiary': '#ffffff',
+        'on-tertiary-container': '#ffd5c5', 'tertiary-fixed': '#ffdbcd', 'tertiary-fixed-dim': '#ffb596',
+        'on-tertiary-fixed': '#360f00', 'on-tertiary-fixed-variant': '#7c2e00',
+        error: '#ba1a1a', 'on-error': '#ffffff', 'error-container': '#ffdad6', 'on-error-container': '#93000a',
+        background: '#f7f9ff', 'on-background': '#121d26', surface: '#f7f9ff', 'surface-bright': '#f7f9ff',
+        'surface-dim': '#d1dbe8', 'surface-tint': '#1a6b47', 'surface-variant': '#d9e3f1',
+        'surface-container-lowest': '#ffffff', 'surface-container-low': '#edf4ff', 'surface-container': '#e4effd',
+        'surface-container-high': '#dfe9f7', 'surface-container-highest': '#d9e3f1',
+        'on-surface': '#121d26', 'on-surface-variant': '#3f4942', outline: '#6f7a71', 'outline-variant': '#bfc9c0',
+        'inverse-surface': '#27313c', 'inverse-on-surface': '#e8f2ff',
+      },
+      borderRadius: { DEFAULT: '0.25rem', lg: '0.5rem', xl: '0.75rem', full: '9999px' },
+      spacing: { 'space-xs': '0.25rem', 'space-sm': '0.5rem', 'space-md': '1rem', 'space-lg': '1.5rem', 'space-xl': '2rem', gutter: '1.5rem', margin: '2rem' },
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+      fontSize: {
+        'headline-xl': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.04em', fontWeight: '600' }],
+      },
+      boxShadow: { card: '0 1px 3px rgba(31,41,51,0.04), 0 4px 12px rgba(31,41,51,0.03)' },
+    },
+  },
+  plugins: [],
+};

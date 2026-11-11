@@ -1,1 +1,183 @@
-{}
+{
+ "district": "segamat",
+ "start": "2025-12-01",
+ "end": "2025-12-25",
+ "resolution": "daily",
+ "points": [
+  {
+   "date": "2025-12-01",
+   "rain": 3.71,
+   "humidity": 82.81,
+   "temp": 27.22,
+   "risk": "Medium"
+  },
+  {
+   "date": "2025-12-02",
+   "rain": 5.29,
+   "humidity": 85.31,
+   "temp": 26.88,
+   "risk": "Medium"
+  },
+  {
+   "date": "2025-12-03",
+   "rain": 2.89,
+   "humidity": 92.98,
+   "temp": 25.8,
+   "risk": "Medium"
+  },
+  {
+   "date": "2025-12-04",
+   "rain": 2.52,
+   "humidity": 85.21,
+   "temp": 27.09,
+   "risk": "Medium"
+  },
+  {
+   "date": "2025-12-05",
+   "rain": 6.63,
+   "humidity": 89.74,
+   "temp": 25.87,
+   "risk": "Low"
+  },
+  {
+   "date": "2025-12-06",
+   "rain": 4.86,
+   "humidity": 93.34,
+   "temp": 25.4,
+   "risk": "Medium"
+  },
+  {
+   "date": "2025-12-07",
+   "rain": 2.2,
+   "humidity": 88.51,
+   "temp": 25.58,
+   "risk": "Medium"
+  },
+  {
+   "date": "2025-12-08",
+   "rain": 0.3,
+   "humidity": 88.14,
+   "temp": 25.11,
+   "risk": "Low"
+  },
+  {
+   "date": "2025-12-09",
+   "rain": 0.15,
+   "humidity": 87.32,
+   "temp": 25.26,
+   "risk": "Low"
+  },
+  {
+   "date": "2025-12-10",
+   "rain": 8.15,
+   "humidity": 87.8,
+   "temp": 26.09,
+   "risk": "Low"
+  },
+  {
+   "date": "2025-12-11",
+   "rain": 17.18,
+   "humidity": 84.87,
+   "temp": 26.83,
+   "risk": "Medium"
+  },
+  {
+   "date": "2025-12-12",
+   "rain": 17.32,
+   "humidity": 90.44,
+   "temp": 26.42,
+   "risk": "Medium"
+  },
+  {
+   "date": "2025-12-13",
+   "rain": 12.04,
+   "humidity": 93.19,
+   "temp": 25.96,
+   "risk": "Medium"
+  },
+  {
+   "date": "2025-12-14",
+   "rain": 30.52,
+   "humidity": 95.11,
+   "temp": 25.34,
+   "risk": "High"
+  },
+  {
+   "date": "2025-12-15",
+   "rain": 65.85,
+   "humidity": 95.44,
+   "temp": 24.8,
+   "risk": "High"
+  },
+  {
+   "date": "2025-12-16",
+   "rain": 47.49,
+   "humidity": 94.31,
+   "temp": 25.13,
+   "risk": "High"
+  },
+  {
+   "date": "2025-12-17",
+   "rain": 57.77,
+   "humidity": 95.64,
+   "temp": 24.92,
+   "risk": "High"
+  },
+  {
+   "date": "2025-12-18",
+   "rain": 83.11,
+   "humidity": 96.11,
+   "temp": 25.21,
+   "risk": "High"
+  },
+  {
+   "date": "2025-12-19",
+   "rain": 44.1,
+   "humidity": 95.26,
+   "temp": 25.08,
+   "risk": "High"
+  },
+  {
+   "date": "2025-12-20",
+   "rain": 17.67,
+   "humidity": 91.34,
+   "temp": 25.83,
+   "risk": "High"
+  },
+  {
+   "date": "2025-12-21",
+   "rain": 38.93,
+   "humidity": 91.4,
+   "temp": 25.83,
+   "risk": "High"
+  },
+  {
+   "date": "2025-12-22",
+   "rain": 20,
+   "humidity": 90.2,
+   "temp": 25.74,
+   "risk": "High"
+  },
+  {
+   "date": "2025-12-23",
+   "rain": 15.62,
+   "humidity": 92.41,
+   "temp": 25.69,
+   "risk": "High"
+  },
+  {
+   "date": "2025-12-24",
+   "rain": 32,
+   "humidity": 92.5,
+   "temp": 25.94,
+   "risk": "High"
+  },
+  {
+   "date": "2025-12-25",
+   "rain": 55.69,
+   "humidity": 90.69,
+   "temp": 26.33,
+   "risk": "High"
+  }
+ ]
+}

@@ -148,3 +148,21 @@ def scenario_grid(rainfall_mm: float, wind_speed_ms: float) -> dict:
     note = "No rain today, so the risk is always Low." if rainfall_mm == 0 else None
     return {"x": [float(v) for v in xs], "y": [float(v) for v in ys], "rainfall_mm": rainfall_mm,
             "wind_speed_ms": wind_speed_ms, "note": note, "cells": cells}
+
+
+def rule_labels(df: pd.DataFrame) -> pd.Series:
+    """Risk label of every row from the fixed rule, with the p25/p75 thresholds stored in model1.pkl.
+    This is the rule the model was trained on, so the labels and the model always agree."""
+    th = get_thresholds()
+    (r25, r75), (h25, h75), (_, w75) = th["rain_7day_sum"], th["humidity_7day_avg"], th["wind_speed_ms"]
+    rain_high, hum_high, wind_high = df["rain_7day_sum"] >= r75, df["humidity_7day_avg"] >= h75, df["wind_speed_ms"] >= w75
+    high_count = rain_high.astype(int) + hum_high.astype(int) + wind_high.astype(int)
+    rain_mid = (df["rain_7day_sum"] >= r25) & (df["rain_7day_sum"] < r75)
+    hum_mid = (df["humidity_7day_avg"] >= h25) & (df["humidity_7day_avg"] < h75)
+
+    labels = pd.Series("Low", index=df.index)
+    labels[(high_count == 1) & (rain_high | hum_high)] = "Medium"
+    labels[rain_mid & hum_mid] = "Medium"
+    labels[high_count >= 2] = "High"
+    labels[(df["rainfall_mm"] == 0) | (df["temp_avg_c"] < 10) | (df["temp_avg_c"] > 35)] = "Low"   # no free water / wrong temperature
+    return labels

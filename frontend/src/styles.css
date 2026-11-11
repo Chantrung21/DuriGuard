@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-background text-on-surface antialiased font-sans text-body-md min-h-screen; }
+  ::selection { @apply bg-primary-fixed text-on-primary-fixed; }
+  :focus-visible { outline: 2px solid #1f6f4a; outline-offset: 2px; }
+  input[type='range'] { @apply accent-primary w-full cursor-pointer; }
+  select { @apply cursor-pointer; }
+}
+
+@layer components {
+  .card { @apply bg-surface-container-lowest border border-outline-variant rounded-xl shadow-card; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-label-lg transition-all duration-150 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100; }
+  .btn-primary { @apply btn bg-primary-container text-on-primary hover:bg-primary shadow-sm; }
+  .btn-outline { @apply btn bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-primary hover:bg-surface-container; }
+  .btn-danger { @apply btn bg-error text-on-error hover:bg-error/90; }
+  .field { @apply h-10 px-3 bg-surface-container-lowest border border-outline-variant rounded-lg text-label-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none; }
+  .seg { @apply inline-flex p-1 bg-surface-container rounded-lg border border-outline-variant; }
+  .seg-btn { @apply px-3 py-1 text-label-sm rounded text-on-surface hover:text-primary transition-colors; }
+  .seg-btn[aria-pressed='true'], .seg-btn[aria-selected='true'] { @apply bg-primary-container text-on-primary shadow-sm font-semibold hover:text-on-primary; }
+  .pill { @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm border; }
+}
+
+/* ---------- skeleton ---------- */
+.skeleton { background: linear-gradient(90deg, #dfe9f7 25%, #edf4ff 37%, #dfe9f7 63%); background-size: 400% 100%; animation: shimmer 1.4s ease infinite; border-radius: 8px; }
+@keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+/* ---------- toasts ---------- */
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.toast-in { animation: toast-in 180ms ease-out; }
+
+/* ---------- charts ---------- */
+.chart-wrap { position: relative; width: 100%; }
+.chart-wrap svg { display: block; overflow: visible; }
+.chart-wrap text { font-family: Inter, system-ui, sans-serif; }
+.chart-tip { position: absolute; pointer-events: none; z-index: 20; background: #27313c; color: #e8f2ff; padding: 6px 10px; border-radius: 8px; font-size: 12px; line-height: 16px; white-space: nowrap; box-shadow: 0 4px 12px rgba(18,29,38,.25); transition: opacity 100ms; }
+.chart-tip b { font-weight: 600; color: #fff; }
+.chart-tip .tt-title { color: #bfc9c0; margin-bottom: 2px; }
+.chart-tip .tt-dot { display: inline-block; width: 8px; height: 8px; border-radius: 9999px; margin-right: 6px; }
+.brush .selection { fill: #1f6f4a; fill-opacity: .12; stroke: #1f6f4a; }
+.brush .handle { fill: #fff; stroke: #1f6f4a; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* d3 axes */
+.chart-wrap .y-axis .domain, .chart-wrap .x-axis .domain { display: none; }
+.chart-wrap .y-axis line { stroke: #e4effd; }
+.chart-wrap .x-axis line { stroke: #bfc9c0; }
+.chart-wrap .tick text { fill: #6f7a71; font-size: 11px; }
+
+/* Keep layout stable if the icon font is slow or blocked: icon names stay clipped inside a fixed box. */
+.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; overflow: hidden; white-space: nowrap; font-size: 24px; vertical-align: middle; }
